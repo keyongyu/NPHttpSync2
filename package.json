@@ -10,9 +10,11 @@
     "test": "jest"
   },
   "dependencies": {
+    "@react-native/new-app-screen": "0.83.1",
     "react": "19.2.0",
     "react-native": "0.83.1",
-    "@react-native/new-app-screen": "0.83.1",
+    "react-native-fs": "^2.20.0",
+    "react-native-logs": "^5.5.0",
     "react-native-safe-area-context": "^5.5.2"
   },
   "devDependencies": {
@@ -34,6 +36,20 @@
     "prettier": "2.8.8",
     "react-test-renderer": "19.2.0",
     "typescript": "^5.8.3"
+  },
+  "codegenConfig": {
+    "name": "NPSync",
+    "type": "modules",
+    "jsSrcsDir": "specs",
+    "android": {
+      "javaPackageName": "com.accenture.np.sync"
+    },
+    "ios": {
+      "modulesProvider": {
+        "NativeNPSync": "NativeNPSyncModuleProvider",
+        "NativeNPLogger": "NativeNPLoggerModuleProvider"
+      }
+    }
   },
   "engines": {
     "node": ">=20"
