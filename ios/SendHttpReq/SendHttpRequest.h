@@ -7,7 +7,8 @@
 #include <react/bridging/Bridging.h>
 #include <folly/dynamic.h>
 #include <memory>
-using SendHttpReqCB=facebook::react::AsyncCallback<std::shared_ptr<folly::dynamic>> ;
+#include <functional>
+using SendHttpReqCB=std::function<void (std::shared_ptr<folly::dynamic>)> ;
 extern int NPSync_SendHttpRequest(SendHttpReqCB&& cb,
                                   const std::string& reqId,
                                   const std::string& method,

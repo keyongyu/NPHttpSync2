@@ -104,43 +104,36 @@ namespace facebook::react {
     };
 #else
 
-//    auto createJavaCallback(
-//            jsi::Runtime& rt,
-//            jsi::Function&& function,
-//            std::shared_ptr<CallInvoker> jsInvoker) {
-//        AsyncCallback<> callback {rt, std::move(function), std::move(jsInvoker)};
-//        return JCxxCallbackImpl::newObjectCxxArgs(
-//                [callback = std::move(callback)](folly::dynamic args) mutable {
-//                    callback.call([args = std::move(args)](
-//                            jsi::Runtime& rt, jsi::Function& jsFunction) {
-//                        std::vector<jsi::Value> jsArgs;
-//                        jsArgs.reserve(args.size());
-//                        for (const auto& val : args) {
-//                            jsArgs.emplace_back(jsi::valueFromDynamic(rt, val));
-//                        }
-//                        jsFunction.call(rt, (const jsi::Value*)jsArgs.data(), jsArgs.size());
-//                    });
-//                });
-//    }
-//    auto createJavaCallback(
-//            jsi::Runtime& rt,
-//            jsi::Function&& function,
-//            std::shared_ptr<CallInvoker> jsInvoker, jsi::ArrayBuffer&& arrayBuffer ) {
-//        AsyncCallback<> jcallback {rt, std::move(function), std::move(jsInvoker)};
-//        std::shared_ptr<jsi::ArrayBuffer> ptr=std::make_shared<jsi::ArrayBuffer>(std::move(arrayBuffer));
-//        auto follyCall=[jcallback = std::move(jcallback), ptr](folly::dynamic args) mutable {
-//            jcallback.call([args = std::move(args)](
-//                    jsi::Runtime& rt, jsi::Function& jsFunction) {
-//                std::vector<jsi::Value> jsArgs;
-//                jsArgs.reserve(args.size());
-//                for (const auto& val : args) {
-//                    jsArgs.emplace_back(jsi::valueFromDynamic(rt, val));
-//                }
-//                jsFunction.call(rt, (const jsi::Value*)jsArgs.data(), jsArgs.size());
-//            });
-//        };
-//        return JCxxCallbackImpl::newObjectCxxArgs(follyCall);
-//    }
+    auto createJavaCallback(
+            jsi::Runtime& rt,
+            jsi::Function&& function,
+            std::shared_ptr<CallInvoker> jsInvoker)->SendHttpReqCB
+    {
+        AsyncCallback<> jscallback {rt, std::move(function), std::move(jsInvoker)};
+        auto callFollyDyna = [jscallback = std::move(jscallback)](std::shared_ptr<folly::dynamic> args) mutable {
+        jscallback.call([args = std::move(args)]( jsi::Runtime& rt, jsi::Function& jsFunction) {
+             jsFunction.call(rt,jsi::valueFromDynamic(rt, *args));
+        });
+      };
+       return callFollyDyna;
+    }
+    auto createJavaCallback2(
+            jsi::Runtime& rt,
+            jsi::Function&& function,
+            std::shared_ptr<CallInvoker> jsInvoker,
+            jsi::ArrayBuffer&& arrayBuffer ) -> SendHttpReqCB
+    {
+        AsyncCallback<> jcallback {rt, std::move(function), std::move(jsInvoker)};
+        std::shared_ptr<jsi::ArrayBuffer> ptr=std::make_shared<jsi::ArrayBuffer>(std::move(arrayBuffer));
+        auto follyCall=[jcallback = std::move(jcallback), ptr](std::shared_ptr<folly::dynamic> args)mutable
+        {
+            jcallback.call([args = std::move(args)]( jsi::Runtime& rt, jsi::Function& jsFunction) {
+                jsFunction.call(rt,jsi::valueFromDynamic(rt, *args));
+            });
+            
+        };
+      return follyCall;
+    }
 #endif
 
     NativeNPSyncModule::NativeNPSyncModule(std::shared_ptr<CallInvoker> jsInvoker)
@@ -221,9 +214,10 @@ namespace facebook::react {
     }
 #endif
 
-    void NativeNPSyncModule::SendHttpRequestBlob(jsi::Runtime &rt, jsi::Function f, std::string reqId,
-                                             std::string method, std::string url, std::string header,
-                                             jsi::Object content, std::string fileToBeSaved, std::optional<double> nTimeoutMs)
+    void NativeNPSyncModule::SendHttpRequestBlob(jsi::Runtime &rt, jsi::Function f, const std::string& reqId,
+                                                 const std::string& method, const std::string& url, const std::string& header,
+                                                 jsi::Object content,  const std::string& fileToBeSaved,
+                                                 std::optional<double> nTimeoutMs)
     {
 #ifdef __ANDROID__
         auto arrayBuffer   =  content.getArrayBuffer(rt);
@@ -251,6 +245,14 @@ namespace facebook::react {
         argArray->setElement(6, * jni::make_jstring(std::to_string(timeout)));
         internalSendHttpReq(jcb, argArray.get(), blob, n);
         env->DeleteLocalRef(blob);
+#else
+      double timeout = nTimeoutMs.value_or(-1);
+      auto arrayBuffer   =  content.getArrayBuffer(rt);
+      int n = arrayBuffer.size(rt);
+      void * blob= arrayBuffer.data(rt);
+      NPSync_SendHttpRequest( createJavaCallback2(rt,std::move(f), jsInvoker_, std::move(arrayBuffer)),
+                             reqId ,method, url, header,
+                             "", fileToBeSaved, timeout, blob, n);
 #endif
     }
     void NativeNPSyncModule::SendHttpRequestStr(jsi::Runtime &rt, jsi::Function f, const std::string& reqId,
@@ -276,7 +278,8 @@ namespace facebook::react {
 #else
       
       double timeout = nTimeoutMs.value_or(-1);
-      NPSync_SendHttpRequest({rt, std::move(f), jsInvoker_}, reqId ,method, url, header,
+      NPSync_SendHttpRequest(createJavaCallback(rt, std::move(f), jsInvoker_),
+                             reqId ,method, url, header,
                              content, fileToBeSaved, timeout, nullptr, 0 );
 #endif
 

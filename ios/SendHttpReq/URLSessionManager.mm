@@ -170,7 +170,7 @@ static void SendHttpStatusEvent(SendHttpReqCB& cb,  NSString* strID, bool bSendi
       @"total": @(iTotal),
       @"done": @(iDone)
   };
-  cb.call(convertNSDictToFollyDynamic(dict));
+  cb(convertNSDictToFollyDynamic(dict));
   
 //  cb.callback_->~SyncCallback()
 //  jsi::Object result = jsi::Object(runtime);
@@ -187,7 +187,7 @@ static void SendHttpHeaderReadyEvent(SendHttpReqCB& cb, NSString* strID, int iRs
       @"rsp_code": @(iRspCode),
       @"rsp_header": pHeaderFields
   };
-  cb.call(convertNSDictToFollyDynamic(dict));
+  cb(convertNSDictToFollyDynamic(dict));
 
 }
 
@@ -201,7 +201,7 @@ static void SendHttpResultEvent(SendHttpReqCB& cb, NSString* strID, int iRspCode
       @"rsp_header": pHeaderFields,
       @"rsp_data": strData
   };
-  cb.call(convertNSDictToFollyDynamic(dict));
+  cb(convertNSDictToFollyDynamic(dict));
 
 }
 
@@ -213,7 +213,7 @@ static void SendHttpFailedEvent(SendHttpReqCB& cb, NSString* strID, int iErrorCo
       @"error_code": @(iErrorCode),
       @"error_desc": @(pszReason)
   };
-  cb.call(convertNSDictToFollyDynamic(dict));
+  cb(convertNSDictToFollyDynamic(dict));
 }
 
 - (void)URLSession:(NSURLSession *)session

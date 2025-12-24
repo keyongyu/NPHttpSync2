@@ -26,9 +26,9 @@ namespace facebook::react {
         void SendHttpRequestStr(jsi::Runtime &rt, jsi::Function f, const std::string& reqId,
                              const std::string& method, const std::string& url, const std::string& header,
                              const std::string& content, const std::string& fileToBeSaved, std::optional<double> nTimeoutMs);
-        void SendHttpRequestBlob(jsi::Runtime &rt, jsi::Function f, std::string reqId,
-                             std::string method, std::string url, std::string header,
-                              jsi::Object content, std::string fileToBeSaved, std::optional<double> nTimeoutMs);
+        void SendHttpRequestBlob(jsi::Runtime &rt, jsi::Function f, const std::string& reqId,
+                             const std::string& method, const std::string&  url, const std::string& header,
+                              jsi::Object content, const std::string& fileToBeSaved, std::optional<double> nTimeoutMs);
         std::string LoadFile(jsi::Runtime &rt, std::string fileName, std::optional<int> maxBytemaxBytes) ;
         bool WriteFile(jsi::Runtime &rt, std::string fileName, std::string content, std::string mode) ;
         bool AppendFile(jsi::Runtime &rt, std::string dstFile, std::string srcFile);
