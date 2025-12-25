@@ -18,6 +18,8 @@ import {
   HttpCommStopUploadingTxn,
 } from './HttpCommSync/HttpCommSyncAPI.ts';
 //import * as SQLite from './expo_sqlite2';
+import { open } from '@op-engineering/op-sqlite';
+
 
 const EMPTY = '<empty>';
 
@@ -35,81 +37,110 @@ function App(): React.JSX.Element {
     //const storedValue = NativeLocalStorage?.getItem('myKey');
     //setValue(storedValue ?? '');
   }, []);
-  // function syncImages(){
-  //   const db = SQLite.openDatabaseSync('databaseName');
-  //   db.execSync(`PRAGMA key = 'password'`);
-  //   db.useForHttpDataSync();
-  //   //NPSyncSpec.DeleteFolder(WorkDir+"/M_PRD");
+  function syncImages(){
+    const db =  open({ name: 'databaseName',
+            encryptionKey: 'password',
+    });
+    //db.execSync(`PRAGMA key = 'password'`);
+    db.useForHttpDataSync();
+    //NPSyncSpec.DeleteFolder(WorkDir+"/M_PRD");
 
-  //   HttpCommSync((arg: ReportArg)=>{
-  //     console.log(JSON.stringify(arg));
-  //   }, ['profile-image']).then((sucess:boolean) => {
-  //     console.log("sync finished:"+sucess);
-  //     db.closeSync();
-  //     //db.closeAsync();
-  //   })
+    HttpCommSync((arg: ReportArg)=>{
+      console.log(JSON.stringify(arg));
+    }, ['profile-image']).then((sucess:boolean) => {
+      console.log("sync finished:"+sucess);
+      db.close();
+      //db.closeAsync();
+    })
 
-  //   //db.closeSync();
-  //   //NPSyncSpec.TestSqliteDB(db.)
-  // }
-  // function syncDB(){
-  //   const db = SQLite.openDatabaseSync('databaseName');
-  //   db.execSync(`PRAGMA key = 'password'`);
-  //   db.useForHttpDataSync();
-  //   //NPSyncSpec.DeleteFolder(WorkDir+"/M_PRD");
+    //db.closeSync();
+    //NPSyncSpec.TestSqliteDB(db.)
+  }
+  function syncDB(){
+    //const db = SQLite.openDatabaseSync('databaseName');
+    const db =  open({ name: 'databaseName',
+            encryptionKey: 'password',
+    });
+    //db.execSync(`PRAGMA key = 'password'`);
+    db.useForHttpDataSync();
+    //NPSyncSpec.DeleteFolder(WorkDir+"/M_PRD");
 
-  //   HttpCommSync((arg: ReportArg)=>{
-  //      console.log(JSON.stringify(arg));
-  //   }, ['9.1.0.0_SYNC']).then((sucess:boolean) => {
-  //       console.log("sync finished:"+sucess);
-  //       db.closeSync();
-  //       //db.closeAsync();
-  //   })
-  // }
-  // async function sqliteTest2(){
-  //   //await 1;
-  //   try {
-  //     console.log('sqliteTest');
-  //     //const dbx = SQLite.openDatabaseSync('databaseName');
-  //     const db = await SQLite.openDatabaseAsync('databaseName');
-  //     await db.execAsync(`PRAGMA key = 'password'`);
+    HttpCommSync((arg: ReportArg)=>{
+       console.log(JSON.stringify(arg));
+    }, ['9.1.0.0_SYNC']).then((sucess:boolean) => {
+        console.log("sync finished:"+sucess);
+        db.close();
+        //db.closeAsync();
+    })
+  }
+     async function opsqliteTest(){
+     try {
+          console.log('opsqliteTest');
+          const db = open({
+            name: 'databaseName2',
+            encryptionKey: 'password',
+            location: 'databases.sqlite',
+          });
+          const path = db.getDbPath();
+          console.warn(path);
+          db.useForHttpDataSync();
+          console.warn(path);
+          await db.execute(`
+            PRAGMA journal_mode = WAL;
+            CREATE TABLE IF NOT EXISTS test (id INTEGER PRIMARY KEY NOT NULL, value TEXT NOT NULL, intValue INTEGER);
+            INSERT INTO test (value, intValue) VALUES ('test1', 123);
+            INSERT INTO test (value, intValue) VALUES ('test2', 456);
+            INSERT INTO test (value, intValue) VALUES ('test3', 789);
+            `);
+          let { rows } = await db.execute('SELECT * FROM test');
 
-  //     // `execAsync()` is useful for bulk queries when you want to execute altogether.
-  //     // Please note that `execAsync()` does not escape parameters and may lead to SQL injection.
-  //     await db.execAsync(`
-  // PRAGMA journal_mode = WAL;
-  // CREATE TABLE IF NOT EXISTS test (id INTEGER PRIMARY KEY NOT NULL, value TEXT NOT NULL, intValue INTEGER);
-  // INSERT INTO test (value, intValue) VALUES ('test1', 123);
-  // INSERT INTO test (value, intValue) VALUES ('test2', 456);
-  // INSERT INTO test (value, intValue) VALUES ('test3', 789);
-  // `);
-  //     //dbx.execSync(` PRAGMA journal_mode = WAL;`);
+          rows.forEach((row) => {
+            console.log(row);
+          });
+          db.close
+        } catch (e) {
+          console.error('Something went wrong executing SQL commands:', e);
+        }
+        console.log('sopsqliteTest is done');
+        await sqliteTest2()
+        console.log('sqliteTest2 is done');
+      }
+  async function sqliteTest2(){
+    //await 1;
+    try {
+      console.log('sqliteTest');
+      //const dbx = SQLite.openDatabaseSync('databaseName');
+      const db = open({
+            name: 'databaseName2',
+            encryptionKey: 'password'
+          });
+      // `execAsync()` is useful for bulk queries when you want to execute altogether.
+      // Please note that `execAsync()` does not escape parameters and may lead to SQL injection.
+      await db.execute(`
+  PRAGMA journal_mode = WAL;
+  CREATE TABLE IF NOT EXISTS test (id INTEGER PRIMARY KEY NOT NULL, value TEXT NOT NULL, intValue INTEGER);
+  INSERT INTO test (value, intValue) VALUES ('test1', 123);
+  INSERT INTO test (value, intValue) VALUES ('test2', 456);
+  INSERT INTO test (value, intValue) VALUES ('test3', 789);
+  `);
+      //dbx.execSync(` PRAGMA journal_mode = WAL;`);
 
-  //     // `runAsync()` is useful when you want to execute some write operations.
-  //     const result = await db.runAsync('INSERT INTO test (value, intValue) VALUES (?, ?)', 'aaa', 100);
-  //     console.log(result.lastInsertRowId, result.changes);
-  //     await db.runAsync('UPDATE test SET intValue = ? WHERE value = ?', 999, 'aaa'); // Binding unnamed parameters from variadic arguments
-  //     await db.runAsync('UPDATE test SET intValue = ? WHERE value = ?', [999, 'aaa']); // Binding unnamed parameters from array
-  //     await db.runAsync('DELETE FROM test WHERE value = $value', {$value: 'aaa'}); // Binding named parameters from object
+      // `runAsync()` is useful when you want to execute some write operations.
+      const result = await db.execute('INSERT INTO test (value, intValue) VALUES (?, ?)', ['aaa', 100]);
+      console.log(`inserted rowid:${result.insertId} , ${result.rowsAffected} rows`);
+      await db.execute('UPDATE test SET intValue = ? WHERE value = ?', [999, 'aaa']); 
 
-  //     // `getFirstAsync()` is useful when you want to get a single row from the database.
-  //     const firstRow = await db.getFirstAsync('SELECT * FROM test');
-  //     console.log(firstRow.id, firstRow.value, firstRow.intValue);
 
-  //     // `getAllAsync()` is useful when you want to get all results as an array of objects.
-  //     const allRows = await db.getAllAsync('SELECT * FROM test');
-  //     for (const row of allRows) {
-  //       console.log(row.id, row.value, row.intValue);
-  //     }
-
-  //     // `getEachAsync()` is useful when you want to iterate SQLite query cursor.
-  //     for await (const row of db.getEachAsync('SELECT * FROM test')) {
-  //       console.log(row.id, row.value, row.intValue);
-  //     }
-  //   }catch(err) {
-  //     console.error(err);
-  //   }
-  // }
+      // `getAllAsync()` is useful when you want to get all results as an array of objects.
+      const allRows = await db.execute('SELECT * FROM test');
+      for (const row of allRows.rows) {
+        console.log(row.id, row.value, row.intValue);
+      }
+      db.close();
+    }catch(err) {
+      console.error(err);
+    }
+  }
   // function saveValue() {
   //   NativeLocalStorage?.setItem(editingValue ?? EMPTY, 'myKey');
   //   setValue(editingValue);
@@ -277,12 +308,17 @@ function App(): React.JSX.Element {
         style={styles.textInput}
         onChangeText={setEditingValue}
       />
-{/* 
+{
+/* 
       <Button title="sync db" onPress={syncDB} />
-      <Button title="sync images" onPress={syncImages} /> */}
+      <Button title="sync images" onPress={syncImages} /> 
+      */}
+      <Button title="sync db" onPress={syncDB} />
+      <Button title="sync images" onPress={syncImages} /> 
       <Button title="callback" onPress={callBackTest} />
       <Button title="promise" onPress={testPromise} />
       <Button title="sendhttpreq" onPress={sendhttp} /> 
+      <Button title="op sqlite" onPress={opsqliteTest} /> 
       <Button title="token" onPress={getToken} />
       {/* <Button title="createtxn" onPress={createTxn} />
       <Button title="uploadtxn" onPress={uploadTxn} /> */}

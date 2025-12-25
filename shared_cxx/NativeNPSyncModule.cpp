@@ -19,10 +19,21 @@
 #include "FileSystem.h"
 #include <sys/stat.h>
 //#include <si/jsi.h>
+
+#ifdef __ANDROID__
+#include <op-engineering_op-sqlite/sqlite3.h>
+#include <op-engineering_op-sqlite/DBHostObject.h>
+#else
+#include <op-sqlite/sqlite3.h>
+#include <op-sqlite/DBHostObject.h>
+#endif
+
 using namespace std;
 extern int g_nLogLevel;
 namespace facebook::react {
-
+sqlite3* NativeNPSyncModule::GetSqlite3DB(){
+  return ::opsqlite::get_db_for_http_data_sync();
+}
 #ifdef __ANDROID__
     auto createJavaCallback(
             jsi::Runtime& rt,
@@ -159,23 +170,23 @@ namespace facebook::react {
 #ifdef __ANDROID__
         JNativeHelper::jniCallback(rt,std::move(f),jsInvoker_);
 #else
-      AsyncCallback<jsi::Value> callback(rt, std::move(f), jsInvoker_);
+//      AsyncCallback<jsi::Value> callback(rt, std::move(f), jsInvoker_);
      // auto arg = TurboModuleConvertUtils::convertObjCObjectToJSIValue(runtime, result);
       
       //callback.call(arg);
-//        AsyncCallback<std::string> callback(rt, std::move(f), jsInvoker_);
-//      
-//        std::thread t([callback = std::move(callback)]() {
-//            int counter = 0;
-//            while (counter<100)
-//            {
-//                /* code */
-//                callback.call("echoFromCpp " + std::to_string(counter++));
-//                std::this_thread::sleep_for(std::chrono::milliseconds(50));
-//            }
-//
-//        });
-//        t.detach();
+        AsyncCallback<std::string> callback(rt, std::move(f), jsInvoker_);
+      
+        std::thread t([callback = std::move(callback)]() {
+            int counter = 0;
+            while (counter<100)
+            {
+                /* code */
+                callback.call("echoFromCpp " + std::to_string(counter++));
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+            }
+
+        });
+        t.detach();
 #endif
 
     }
@@ -248,7 +259,7 @@ namespace facebook::react {
 #else
       double timeout = nTimeoutMs.value_or(-1);
       auto arrayBuffer   =  content.getArrayBuffer(rt);
-      int n = arrayBuffer.size(rt);
+      auto n = arrayBuffer.size(rt);
       void * blob= arrayBuffer.data(rt);
       NPSync_SendHttpRequest( createJavaCallback2(rt,std::move(f), jsInvoker_, std::move(arrayBuffer)),
                              reqId ,method, url, header,
@@ -290,11 +301,7 @@ namespace facebook::react {
         vector<HttpComm::UploadFile> files;
         string err_desc;
         jsi::Object ret{rt};
-#if 0
         if (!HttpComm::Comm2_GetTxnHangingFiles(strTxnName, strTxnSchema, files, err_desc))
-#else
-        if (1)
-#endif
         {
             ret.setProperty(rt, "hasError", true);
             ret.setProperty(rt, "errorMsg", std::move(err_desc));
@@ -387,11 +394,7 @@ namespace facebook::react {
 
         std::vector<HttpComm::UploadFile> files;
         string err_desc;
-#if 0
         if (!HttpComm::Comm2_MakeTxn(strCompany, strAppId, strRefreshToken, ulMaxSize, strTxnName, strTxnSchema, txn,  err_desc) || ! txn.m_pBuf)
-#else
-          if (1)
-#endif
         {
             if (err_desc.length()) {
                 ret.setProperty(rt, "hasError", true);
@@ -435,9 +438,7 @@ namespace facebook::react {
                 uint8_t* data = rowidArray.data(rt);
                 int byteLength = rowidArray.length(rt);
                 uint64_t * rowids = (uint64_t*) data;
-#if 0
                 HttpComm::Comm2_CommitTxn(txnName,tblName,rowids, byteLength/sizeof(uint64_t), statusFlag);
-#endif
             }
         }
     }
@@ -579,24 +580,19 @@ namespace facebook::react {
         workDir_ = folder;
     }
 
-    sqlite3* NativeNPSyncModule::db_;
-    void NativeNPSyncModule::SetWorkingSqliteConnection(sqlite3* db){
-        db_= db;
-        //LOGX(">>>> set sqlite connection %p", db_);
-    }
+//    sqlite3* NativeNPSyncModule::db_;
+//    void NativeNPSyncModule::SetWorkingSqliteConnection(sqlite3* db){
+//        db_= db;
+//        //LOGX(">>>> set sqlite connection %p", db_);
+//    }
 
     std::string NativeNPSyncModule::Comm2ProcessTblSync(jsi::Runtime &rt, std::string fileName, bool dryRun)
     {
-#if 0
         return HttpComm::Comm2_ProcessTblSync(fileName, dryRun);
-#else
-        return "";
-#endif
     }
 
     void NativeNPSyncModule::SQLBeginTransaction(jsi::Runtime &rt)
     {
-#if 0
         char *error=nullptr;
         if(GetSqlite3DB()) {
             if(SQLITE_OK == sqlite3_exec(GetSqlite3DB(), "BEGIN", 0, 0, &error))
@@ -604,11 +600,9 @@ namespace facebook::react {
             LOG_MSG(LOG_ERROR_LVL, "cannot start transcation, error: %s", error?error:"no error");
         }else
             LOG_MSG(LOG_ERROR_LVL, "sql connection is NOT ready");
-#endif
     }
     void NativeNPSyncModule::SQLCommit(jsi::Runtime &rt, bool commit)
     {
-#if 0
         char *error=nullptr;
         const char * sql = (commit) ? "COMMIT TRANSACTION" : "ROLLBACK TRANSACTION";
         if(GetSqlite3DB()) {
@@ -617,17 +611,7 @@ namespace facebook::react {
             LOG_MSG(LOG_ERROR_LVL, "cannot %s, error: %s",sql,  error?error:"no error");
         }else
             LOG_MSG(LOG_ERROR_LVL, "sql connection is NOT ready");
-#endif
     }
-
-
-
-
-
-
-
-
-
 
 
     std::shared_ptr<R3_Log>  NativeNPLoggerModule::logger_;

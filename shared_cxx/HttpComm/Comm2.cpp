@@ -1,11 +1,15 @@
-#if 0
+#if 1
 #include <memory>
 #include <random>
 #include <map>
 #include <vector>
 #include <string>
 #include "../R3_Log.hpp"
-#include "vendor/sqlite3/sqlite3.h"
+#ifdef __ANDROID__
+#include <op-engineering_op-sqlite/sqlite3.h>
+#else
+#include <op-sqlite/sqlite3.h>
+#endif
 #include "../rapidjson/document.h"
 #include "../rapidjson/writer.h"
 #include "../rapidjson/stringbuffer.h"
@@ -19,6 +23,7 @@
 #include <fcntl.h>
 #endif
 #include "../NativeNPSyncModule.h"
+
 using namespace std;
 using namespace facebook::react;
 using namespace rapidjson;

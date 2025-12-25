@@ -3,7 +3,13 @@
 #include <NPSyncJSI.h>
 #include "R3_Log.hpp"
 #include "NativeNPSyncModule.h"
-#include "vendor/sqlite3/sqlite3.h"
+#ifdef __ANDROID__
+#include <op-engineering_op-sqlite/DBHostObject.h>
+#include <op-engineering_op-sqlite/bridge.h>
+#else
+#include <op-sqlite/sqlite3.h>
+#include <op-sqlite/bridge.h>
+#endif
 #include <memory>
 #include <string>
 namespace HttpComm{
@@ -53,11 +59,12 @@ namespace facebook::react {
         jsi::Object __Comm2GetTxnHangingFiles(jsi::Runtime &rt, std::string  txnName,
                                              std::string  clientSchema);
     private:
-        static sqlite3 * db_;
+        //static sqlite3 * db_;
     public:
         static std::string workDir_;
         static void SetWorkingSqliteConnection(sqlite3* db);
-        static sqlite3* GetSqlite3DB(){ return db_;}
+        //static sqlite3* GetSqlite3DB(){ return db_;}
+      static sqlite3* GetSqlite3DB();
     };
     class NativeNPLoggerModule: public NativeNPLoggerCxxSpec<NativeNPLoggerModule> {
 
