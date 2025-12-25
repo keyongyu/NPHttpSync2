@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -13,10 +13,6 @@
 		3119C8662EFADD5300784881 /* Comm2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3119C8282EFADD5300784881 /* Comm2.cpp */; };
 		3119C8672EFADD5300784881 /* R3_Log.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3119C8612EFADD5300784881 /* R3_Log.cpp */; };
 		3119C8682EFADD5300784881 /* NativeNPSyncModule.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3119C85F2EFADD5300784881 /* NativeNPSyncModule.cpp */; };
-		3146EEDE2EFAF8980036249B /* NativeNPSyncModuleProvider.mm in Sources */ = {isa = PBXBuildFile; fileRef = 3146EEDD2EFAF8980036249B /* NativeNPSyncModuleProvider.mm */; };
-		3146EEDF2EFAF8980036249B /* NativeNPLoggerModuleProvider.mm in Sources */ = {isa = PBXBuildFile; fileRef = 3146EEDB2EFAF8980036249B /* NativeNPLoggerModuleProvider.mm */; };
-		3146EEE32EFB85600036249B /* URLSessionManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 3146EEE22EFB85600036249B /* URLSessionManager.mm */; };
-		3146EEE72EFB88720036249B /* SendHttpRequest.mm in Sources */ = {isa = PBXBuildFile; fileRef = 3146EEE62EFB88700036249B /* SendHttpRequest.mm */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		7FBB5FDEAB60DFE25D51F121 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
@@ -73,14 +69,6 @@
 		3119C85F2EFADD5300784881 /* NativeNPSyncModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = NativeNPSyncModule.cpp; sourceTree = "<group>"; };
 		3119C8602EFADD5300784881 /* R3_Log.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = R3_Log.hpp; sourceTree = "<group>"; };
 		3119C8612EFADD5300784881 /* R3_Log.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = R3_Log.cpp; sourceTree = "<group>"; };
-		3146EEDA2EFAF8980036249B /* NativeNPLoggerModuleProvider.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = NativeNPLoggerModuleProvider.h; path = ../ios_nativemodule/NativeNPLoggerModuleProvider.h; sourceTree = SOURCE_ROOT; };
-		3146EEDB2EFAF8980036249B /* NativeNPLoggerModuleProvider.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = NativeNPLoggerModuleProvider.mm; path = ../ios_nativemodule/NativeNPLoggerModuleProvider.mm; sourceTree = SOURCE_ROOT; };
-		3146EEDC2EFAF8980036249B /* NativeNPSyncModuleProvider.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = NativeNPSyncModuleProvider.h; path = ../ios_nativemodule/NativeNPSyncModuleProvider.h; sourceTree = SOURCE_ROOT; };
-		3146EEDD2EFAF8980036249B /* NativeNPSyncModuleProvider.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = NativeNPSyncModuleProvider.mm; path = ../ios_nativemodule/NativeNPSyncModuleProvider.mm; sourceTree = SOURCE_ROOT; };
-		3146EEE12EFB85600036249B /* URLSessionManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = URLSessionManager.h; sourceTree = "<group>"; };
-		3146EEE22EFB85600036249B /* URLSessionManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = URLSessionManager.mm; sourceTree = "<group>"; };
-		3146EEE52EFB88440036249B /* SendHttpRequest.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SendHttpRequest.h; sourceTree = "<group>"; };
-		3146EEE62EFB88700036249B /* SendHttpRequest.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = SendHttpRequest.mm; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-NPSync.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NPSync.debug.xcconfig"; path = "Target Support Files/Pods-NPSync/Pods-NPSync.debug.xcconfig"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-NPSync.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NPSync.release.xcconfig"; path = "Target Support Files/Pods-NPSync/Pods-NPSync.release.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-NPSync.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-NPSync.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -88,6 +76,13 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = NPSync/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		3146EEFB2EFC702E0036249B /* SendHttpReq */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = SendHttpReq; sourceTree = "<group>"; };
+		3146EF0D2EFC71850036249B /* ModuleProvider */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = ModuleProvider; sourceTree = "<group>"; };
+		3146EF102EFC71F20036249B /* LegacyModule */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = LegacyModule; sourceTree = "<group>"; };
+		3146EF222EFC76500036249B /* expo-module-core */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "expo-module-core"; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		13B07F8C1A680F5B00A75B9A /* Frameworks */ = {
@@ -104,11 +99,10 @@
 		13B07FAE1A68108700A75B9A /* NPSync */ = {
 			isa = PBXGroup;
 			children = (
-				3146EEE02EFB84FE0036249B /* SendHttpReq */,
-				3146EEDA2EFAF8980036249B /* NativeNPLoggerModuleProvider.h */,
-				3146EEDB2EFAF8980036249B /* NativeNPLoggerModuleProvider.mm */,
-				3146EEDC2EFAF8980036249B /* NativeNPSyncModuleProvider.h */,
-				3146EEDD2EFAF8980036249B /* NativeNPSyncModuleProvider.mm */,
+				3146EF222EFC76500036249B /* expo-module-core */,
+				3146EF102EFC71F20036249B /* LegacyModule */,
+				3146EF0D2EFC71850036249B /* ModuleProvider */,
+				3146EEFB2EFC702E0036249B /* SendHttpReq */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				761780EC2CA45674006654EE /* AppDelegate.swift */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
@@ -221,17 +215,6 @@
 			path = ../shared_cxx;
 			sourceTree = SOURCE_ROOT;
 		};
-		3146EEE02EFB84FE0036249B /* SendHttpReq */ = {
-			isa = PBXGroup;
-			children = (
-				3146EEE62EFB88700036249B /* SendHttpRequest.mm */,
-				3146EEE52EFB88440036249B /* SendHttpRequest.h */,
-				3146EEE12EFB85600036249B /* URLSessionManager.h */,
-				3146EEE22EFB85600036249B /* URLSessionManager.mm */,
-			);
-			path = SendHttpReq;
-			sourceTree = "<group>";
-		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
 			isa = PBXGroup;
 			children = (
@@ -289,6 +272,12 @@
 			buildRules = (
 			);
 			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				3146EEFB2EFC702E0036249B /* SendHttpReq */,
+				3146EF0D2EFC71850036249B /* ModuleProvider */,
+				3146EF102EFC71F20036249B /* LegacyModule */,
+				3146EF222EFC76500036249B /* expo-module-core */,
 			);
 			name = NPSync;
 			productName = NPSync;
@@ -427,13 +416,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3146EEE32EFB85600036249B /* URLSessionManager.mm in Sources */,
-				3146EEE72EFB88720036249B /* SendHttpRequest.mm in Sources */,
 				3119C8652EFADD5300784881 /* FileSystem.cpp in Sources */,
 				3119C8662EFADD5300784881 /* Comm2.cpp in Sources */,
 				3119C8672EFADD5300784881 /* R3_Log.cpp in Sources */,
-				3146EEDE2EFAF8980036249B /* NativeNPSyncModuleProvider.mm in Sources */,
-				3146EEDF2EFAF8980036249B /* NativeNPLoggerModuleProvider.mm in Sources */,
 				3119C8682EFADD5300784881 /* NativeNPSyncModule.cpp in Sources */,
 				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
 			);
