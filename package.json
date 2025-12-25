@@ -58,6 +58,13 @@
     "node": ">=20"
   },
   "op-sqlite": {
-    "sqlcipher":true 
+    "sqlcipher": true,
+    "libsql": false,
+    "iosSqlite": false,
+    "fts5": false,
+    "rtree": false,
+    "crsqlite": false,
+    "sqliteVec": false,
+    "performanceMode": true
   }
 }
