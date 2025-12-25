@@ -1,45 +1,31 @@
 import {TurboModule, TurboModuleRegistry} from 'react-native';
-export interface IHttpRspBase{
-  req_id: string;
-  type:  string;
-};
-
-//type: "RESULT_ERR"
-// export interface IHttpResponseErr extends IHttpRspBase{
-// type:  string;
 export interface IHttpResponseErr {
-  type: "RESULT_ERR";
+  req_id: string;
+  type: "RESULT_ERR"
   error_code: number; //only if type == "RESULT_ERR"
   error_desc: string; //only if type == "RESULT_ERR"
 }
-
-//type:  "RESULT_RSP"
-//export interface IHttpResponseRsp extends IHttpRspBase{
-export interface IHttpResponseRsp{
+export interface IHttpResponseRsp {
+  req_id: string;
   type:  "RESULT_RSP"
   rsp_header: Object; //"HEADER_READY" or "RESULT_RSP"
   rsp_code: number;   //only when type is "RESULT_RSP"
   rsp_data: string;      //only when type is "RESULT_RSP", will be file name if mode is file
 }
-
-//type: "HEADER_READY"
-//export interface IHttpResponseHdrReady extends IHttpRspBase{
 export interface IHttpResponseHdrReady {
+  req_id: string;
   type: "HEADER_READY"
   rsp_header: Object;
   done?: number;       //only if type == "sending"/"receiving"
   total?: number;      //only if type == "sending"/"receiving"
 }
-
-//type:  "SENDING" | "RECEIVING";
-// export interface IHttpResponseProgress extends IHttpRspBase{
-export interface IHttpResponseProgress{
+export interface IHttpResponseProgress {
+  req_id: string;
   type:  "SENDING" | "RECEIVING";
   done?: number;       //only if type == "sending"/"receiving"
   total?: number;      //only if type == "sending"/"receiving"
 }
 export type IHttpResponse = IHttpResponseErr|IHttpResponseRsp|IHttpResponseProgress|IHttpResponseHdrReady;
-//export type IHttpResponse = IHttpRspBase;
 
 // export interface IHttpResponse {
 //     req_id: string;
@@ -55,7 +41,6 @@ export type IHttpResponse = IHttpResponseErr|IHttpResponseRsp|IHttpResponseProgr
 
 export type SendHttpRequestCB_t = (rsp: IHttpResponse) => void;
 export type HttpMethod="GET"|"PUT"|"POST";
-// export type HttpMethod=string;
 
 export type FileRecU = {
   fileName:string;

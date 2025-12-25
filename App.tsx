@@ -38,7 +38,7 @@ function App(): React.JSX.Element {
     //setValue(storedValue ?? '');
   }, []);
   function syncImages(){
-    const db =  open({ name: 'databaseName',
+    const db = open({ name: 'databaseName',
             encryptionKey: 'password',
     });
     //db.execSync(`PRAGMA key = 'password'`);
@@ -237,67 +237,66 @@ function App(): React.JSX.Element {
     await  FirstCheck("ENG_START", getUserInfo);
   }
 
-  // async function uploadTxn() {
-  //   const db = SQLite.openDatabaseSync('databaseName');
-  //   db.execSync(`PRAGMA key = 'password'`);
+  async function uploadTxn() {
+     const db =  open({ name: 'databaseName',
+            encryptionKey: 'password',
+    });
 
-  //   db.useForHttpDataSync();
-  //   //NPSyncSpec.DeleteFolder(WorkDir+"/M_PRD");
+    db.useForHttpDataSync();
+    //NPSyncSpec.DeleteFolder(WorkDir+"/M_PRD");
 
-  //   await HttpCommStartUploadingTxn((arg: ReportArg) => {
-  //     console.log(JSON.stringify(arg));
-  //   }, 0);
-  //   await db.closeAsync();
-  // }
+    await HttpCommStartUploadingTxn((arg: ReportArg) => {
+      console.log(JSON.stringify(arg));
+    }, 0);
+    db.close();
+  }
   function stopUploading() {
     HttpCommStopUploadingTxn();
   }
 
-  // async function createTxn(){
+  async function createTxn(){
 
-  //   console.log("createtxn");
-  //   const db = await SQLite.openDatabaseAsync('databaseName');
-  //   console.log("password");
-  //   await db.execAsync(`PRAGMA key = 'password'`);
-  //   // `execAsync()` is useful for bulk queries when you want to execute altogether.
-  //   // Please note that `execAsync()` does not escape parameters and may lead to SQL injection.
-  //   await db.execAsync(`
-  //   PRAGMA journal_mode = WAL;
-  //    create table if NOT exists TXN_CUST ([ID] NVARCHAR(500),
-  //  [CUST_CD] NVARCHAR(500),
-  //  [CUST_NAME] NVARCHAR(500),
-  //  [ADDRESS] NVARCHAR(500),
-  //  [PICTURE] FILE,
-  //  [DIST_CD] NVARCHAR(500),
-  //  [DIST_NAME] NVARCHAR(500),
-  //   [COMMS_STATUS] NVARCHAR(10),
-  //   [COMMS_DATETIME] DATETIME,
-  //  PRIMARY KEY(ID) );
+    console.log("createtxn");
+const db =  open({ name: 'databaseName',
+            encryptionKey: 'password',
+    });
+    await db.execute(`
+    PRAGMA journal_mode = WAL;
+     create table if NOT exists TXN_CUST ([ID] NVARCHAR(500),
+   [CUST_CD] NVARCHAR(500),
+   [CUST_NAME] NVARCHAR(500),
+   [ADDRESS] NVARCHAR(500),
+   [PICTURE] FILE,
+   [DIST_CD] NVARCHAR(500),
+   [DIST_NAME] NVARCHAR(500),
+   [COMMS_STATUS] NVARCHAR(10),
+   [COMMS_DATETIME] DATETIME,
+   PRIMARY KEY(ID) );
    
-  //   delete from txn_cust;
+    delete from txn_cust;
 
-  //   insert into TXN_CUST  values('ID_0001', 'CUST_CD_0001',
-  //                            'CUST_NAME_0001','ADDR1',
-  //                            '', 'DISST_CD_001','dst_name_0302',
-  //                              'P', datetime('now')
-  //                           );
+    insert into TXN_CUST  values('ID_0001', 'CUST_CD_0001',
+                             'CUST_NAME_0001','ADDR1',
+                             '', 'DISST_CD_001','dst_name_0302',
+                               'P', datetime('now')
+                            );
 
-  // insert into TXN_CUST  values('ID_0002', 'CUST_CD_0002',
-  //                            'CUST_NAME_0002','ADDR2',
-  //                            '', 'DISST_CD_002','dst_name_0303'
-  //                                ,'P', datetime('now')
-  //                           );
-  // insert into TXN_CUST  values('ID_0003', 'CUST_CD_0003',
-  //                            'CUST_NAME_0003','ADDR3',
-  //                            '', 'DISST_CD_003','dst_name_0304'
-  //                             ,'P', datetime('now')
-  // `);
-  //   await db.closeAsync();
-  //   // await FileSystem.mkdir(FileSystem.DocumentDirectoryPath+'/logs');
-  //   //let  dataInToken = await gAuth.GetTokenInfoAsync();
-  //   //setValue2(JSON.stringify(dataInToken));
-  //   //console.log(dataInToken);
-  // }
+  insert into TXN_CUST  values('ID_0002', 'CUST_CD_0002',
+                             'CUST_NAME_0002','ADDR2',
+                             '', 'DISST_CD_002','dst_name_0303'
+                                 ,'P', datetime('now')
+                            );
+  insert into TXN_CUST  values('ID_0003', 'CUST_CD_0003',
+                             'CUST_NAME_0003','ADDR3',
+                             '', 'DISST_CD_003','dst_name_0304'
+                              ,'P', datetime('now'));
+  `);
+   db.close();
+    // await FileSystem.mkdir(FileSystem.DocumentDirectoryPath+'/logs');
+    //let  dataInToken = await gAuth.GetTokenInfoAsync();
+    //setValue2(JSON.stringify(dataInToken));
+    //console.log(dataInToken);
+  }
   return (
     <SafeAreaView style={{flex: 1}}>
       <Text style={styles.text}>
@@ -308,11 +307,6 @@ function App(): React.JSX.Element {
         style={styles.textInput}
         onChangeText={setEditingValue}
       />
-{
-/* 
-      <Button title="sync db" onPress={syncDB} />
-      <Button title="sync images" onPress={syncImages} /> 
-      */}
       <Button title="sync db" onPress={syncDB} />
       <Button title="sync images" onPress={syncImages} /> 
       <Button title="callback" onPress={callBackTest} />
@@ -320,8 +314,8 @@ function App(): React.JSX.Element {
       <Button title="sendhttpreq" onPress={sendhttp} /> 
       <Button title="op sqlite" onPress={opsqliteTest} /> 
       <Button title="token" onPress={getToken} />
-      {/* <Button title="createtxn" onPress={createTxn} />
-      <Button title="uploadtxn" onPress={uploadTxn} /> */}
+      <Button title="createtxn" onPress={createTxn} />
+      <Button title="uploadtxn" onPress={uploadTxn} /> 
       <Button title="stop uploading" onPress={stopUploading} />
       <Modal
         animationType="slide"
